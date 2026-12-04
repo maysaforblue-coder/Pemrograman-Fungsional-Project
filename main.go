@@ -33,6 +33,14 @@ func main() {
 	}
 
 	fmt.Printf("\nJumlah makanan: %d\n", len(foods))
+	// Menghitung total nutrisi seluruh makanan
+	totalNutrition := services.SumNutrition(foods)
+
+	fmt.Println("\nTotal Nutrisi Seluruh Makanan:")
+	fmt.Printf("Kalori      : %.2f kkal\n", totalNutrition.Calories)
+	fmt.Printf("Protein     : %.2f gram\n", totalNutrition.Protein)
+	fmt.Printf("Karbohidrat : %.2f gram\n", totalNutrition.Carbs)
+	fmt.Printf("Lemak       : %.2f gram\n", totalNutrition.Fat)
 
 	// Menyaring makanan tinggi protein
 	highProtein := func(food models.Food) bool {
@@ -40,6 +48,20 @@ func main() {
 	}
 
 	filteredFoods := services.FilterFoods(foods, highProtein)
+	// Menyaring makanan berdasarkan preferensi pengguna
+	preference := models.Preference{
+		AvoidIngredients: []string{"Kedelai"},
+		Categories:       []string{"Protein"},
+	}
+
+	preferenceFilter := services.BuildPreferenceFilter(preference)
+
+	preferredFoods := services.FilterFoods(foods, preferenceFilter)
+
+	fmt.Println("\nMakanan Sesuai Preferensi:")
+	for _, food := range preferredFoods {
+		fmt.Printf("- %s | Kategori: %s\n", food.Name, food.Category)
+	}
 
 	fmt.Println("\nMakanan dengan Protein Minimal 10 Gram:")
 
