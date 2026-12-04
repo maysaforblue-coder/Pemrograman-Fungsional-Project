@@ -51,7 +51,6 @@ func main() {
 	filteredFoods := services.FilterFoods(foods, highProtein)
 
 	fmt.Println("\nMakanan dengan Protein Minimal 10 Gram:")
-
 	for _, food := range filteredFoods {
 		fmt.Printf("- %s: %.1f gram protein\n", food.Name, food.Protein)
 	}
@@ -66,13 +65,11 @@ func main() {
 	preferredFoods := services.FilterFoods(foods, preferenceFilter)
 
 	fmt.Println("\nMakanan Sesuai Preferensi:")
-
 	for _, food := range preferredFoods {
 		fmt.Printf("- %s | Kategori: %s\n", food.Name, food.Category)
 	}
 
 	// 6. Menggunakan Map untuk transformasi data
-	// Data asli tidak diubah karena setiap makanan disalin terlebih dahulu.
 	mappedFoods := services.MapFoods(foods, func(food models.Food) models.Food {
 		return services.CloneFood(food)
 	})
@@ -89,7 +86,7 @@ func main() {
 	fmt.Printf("Karbohidrat : %.2f gram\n", reducedNutrition.Carbs)
 	fmt.Printf("Lemak       : %.2f gram\n", reducedNutrition.Fat)
 
-	// 8. Contoh menghitung nutrisi berdasarkan berat makanan
+	// 8. Menghitung nutrisi berdasarkan berat makanan
 	if len(foods) > 0 {
 		selectedFood := foods[0]
 		weight := 150.0
@@ -137,7 +134,7 @@ func main() {
 		fmt.Println("Belum ada kandidat menu yang dapat dibuat.")
 	}
 
-	// 11. Menampilkan setiap kandidat menu dan total nutrisinya
+	// 11. Menampilkan kandidat menu dan total nutrisinya
 	for i, candidate := range candidates {
 		fmt.Printf("\nKANDIDAT MENU %d\n", i+1)
 
@@ -169,7 +166,7 @@ func main() {
 			totalFat += mealNutrition.Fat
 		}
 
-		// 12. Membandingkan total nutrisi kandidat dengan target
+		// 12. Membandingkan nutrisi kandidat dengan target
 		fmt.Println("\nTotal Nutrisi Kandidat:")
 		fmt.Printf("Kalori      : %.2f / %.2f kkal\n", totalCalories, target.Calories)
 		fmt.Printf("Protein     : %.2f / %.2f gram\n", totalProtein, target.Protein)
